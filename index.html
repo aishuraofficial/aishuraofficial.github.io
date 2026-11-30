@@ -559,6 +559,10 @@ main{position:relative;display:flex;width:100%;min-height:100vh;min-height:100dv
 #earthPage .earth-status{margin:48px 0 65px;font-size:14px;line-height:2.4}
 #earthPage .earth-back{background:none;border:0;color:#777;font-size:11px;letter-spacing:.12em;padding:12px;cursor:pointer}
 </style>
+
+<style>
+.hell-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:#070508;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;font:inherit;letter-spacing:.08em}.hell-play span:last-child{font-size:13px;color:#ddd}.hell-play:focus-visible{outline:2px solid white;outline-offset:-4px}
+</style>
 </head>
 <body>
 <main id="home">
@@ -703,7 +707,7 @@ main{position:relative;display:flex;width:100%;min-height:100vh;min-height:100dv
 <nav class="navigation"><button class="navbtn topback" onclick="goHome()">TOP BACK</button><button class="navbtn oneback" onclick="goHome()">ONE BACK</button></nav>
 </section>
 
-<section class="page" id="neoMusicPage" hidden><header class="page-title"><h2>AISHURA...NEO</h2></header><div class="music-list"><div class="track"><h3>壊れ未満</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8pZ66t-UlKk" title="AISHURA - 壊れ未満" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div><nav class="navigation"><button class="navbtn topback" onclick="goHome()">TOP BACK</button><button class="navbtn oneback" onclick="showPage('neoPage')">ONE BACK</button></nav></section>
+<section class="page" id="neoMusicPage" hidden><header class="page-title"><h2>AISHURA...NEO</h2></header><p class="neo-opening">12月より開音。</p><nav class="navigation"><button class="navbtn topback" onclick="goHome()">TOP BACK</button><button class="navbtn oneback" onclick="showPage('neoPage')">ONE BACK</button></nav></section>
 <section class="hell-warning" id="hellWarningPage" hidden data-nosnippet>
  <div class="hell-warning-inner">
   <div class="hell-eyebrow">WARNING / ANOTHER WORLD</div>
@@ -721,7 +725,7 @@ main{position:relative;display:flex;width:100%;min-height:100vh;min-height:100dv
   <div class="hell-feature">
    <div class="hell-feature-label">NOW PLAYING IN HELL — OFFICIAL AUDIO</div>
    <h3>HELLBOUND</h3>
-   <div class="hell-feature-video"><iframe src="https://www.youtube-nocookie.com/embed/G9QwVwiu_aE" title="愛修羅 - HELLBOUND (Official Audio)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   <div class="hell-feature-video"><button type="button" class="hell-play" data-video="G9QwVwiu_aE" onclick="loadHellVideo(this)"><span>HELLBOUND</span><span aria-hidden="true">▶ PLAY</span></button></div>
    <p class="hell-feature-notice">※ご家族共有のアカウントやプレイリストの管理が不便な方はHELLされる事をオススメしません。<br>HEAVENに帰りな！HAHAHA！</p>
 <p class="hell-exclusive">音源は全てここでしか聞けない地獄仕様だ！<br>何度でも地獄に落ちてこい！HAHAHA！</p>
   </div>
@@ -845,10 +849,10 @@ main{position:relative;display:flex;width:100%;min-height:100vh;min-height:100dv
 <section class="hell-placeholder" id="hellMusicPage" hidden data-nosnippet>
  <div class="hell-eyebrow">MUSIC FROM HELL</div><h2>地獄</h2>
  <div style="max-width:760px;margin:28px auto;display:grid;gap:28px">
-<div class="hell-feature-video"><iframe src="https://www.youtube-nocookie.com/embed/jcfei28EZtw" title="愛修羅 - Official Audio 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div class="hell-feature-video"><iframe src="https://www.youtube-nocookie.com/embed/PHGRGxzKjzM" title="愛修羅 - Official Audio 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div class="hell-feature-video"><iframe src="https://www.youtube-nocookie.com/embed/B9nRmBiNiQU" title="愛修羅 - Official Audio 3" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div class="hell-feature-video"><iframe src="https://www.youtube-nocookie.com/embed/samdbKwq3po" title="愛修羅 - Official Audio 4" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="hell-feature-video"><button type="button" class="hell-play" data-video="jcfei28EZtw" onclick="loadHellVideo(this)"><span>Labyrinth Guilty</span><span aria-hidden="true">▶ PLAY</span></button></div>
+<div class="hell-feature-video"><button type="button" class="hell-play" data-video="PHGRGxzKjzM" onclick="loadHellVideo(this)"><span>Kira Kira Killer</span><span aria-hidden="true">▶ PLAY</span></button></div>
+<div class="hell-feature-video"><button type="button" class="hell-play" data-video="B9nRmBiNiQU" onclick="loadHellVideo(this)"><span>HEAD BANG BANG</span><span aria-hidden="true">▶ PLAY</span></button></div>
+<div class="hell-feature-video"><button type="button" class="hell-play" data-video="samdbKwq3po" onclick="loadHellVideo(this)"><span>HELLELUJAH</span><span aria-hidden="true">▶ PLAY</span></button></div>
 </div>
  <button class="hell-return" onclick="showPage('hellGatesPage')">九つの扉へ戻る</button>
 </section>
@@ -1029,6 +1033,18 @@ lightbox.addEventListener('touchmove',e=>{e.preventDefault();if(e.touches.length
 lightbox.addEventListener('touchend',e=>{pinchStart=null;dragStart=null;if(e.touches.length===1)dragStart={x:e.touches[0].clientX,y:e.touches[0].clientY,tx:lightboxX,ty:lightboxY}},{passive:true});
 lightboxImg.addEventListener('dblclick',e=>{e.preventDefault();lightboxScale=lightboxScale>1?1:2.5;lightboxX=0;lightboxY=0;updateLightboxTransform()});
 lightbox.addEventListener('wheel',e=>{e.preventDefault();lightboxScale=Math.max(1,Math.min(5,lightboxScale*(e.deltaY<0?1.12:.89)));if(lightboxScale===1){lightboxX=0;lightboxY=0}updateLightboxTransform()},{passive:false});
+</script>
+
+<script>
+function loadHellVideo(button){
+ const frame=document.createElement('iframe');
+ frame.title='愛修羅 - '+button.firstElementChild.textContent;
+ frame.allow='autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.allowFullscreen=true;
+ frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?autoplay=1';
+ button.replaceWith(frame);
+}
 </script>
 </body>
 </html>
