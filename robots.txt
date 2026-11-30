@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /hell_images/
+Disallow: /hell_profiles/
+Disallow: /hell_comics/
