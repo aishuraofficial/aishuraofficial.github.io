@@ -1135,15 +1135,18 @@ function playMenuNote(midi){
     const output=c.createGain();
     output.gain.setValueAtTime(0.0001,t);
     output.gain.exponentialRampToValueAtTime(0.26,t+0.009);
-    output.gain.exponentialRampToValueAtTime(0.0001,t+0.85);
+    output.gain.exponentialRampToValueAtTime(0.19,t+0.50);
+    output.gain.exponentialRampToValueAtTime(0.10,t+1.60);
+    output.gain.exponentialRampToValueAtTime(0.0001,t+3.20);
     output.connect(c.destination);
-    const partials=[[1,0.70,0.76],[2,0.23,0.43],[3,0.12,0.28],[4,0.07,0.19],[5,0.03,0.12]];
+    const partials=[[1,0.70,3.20],[2,0.23,2.05],[3,0.12,1.40],[4,0.07,0.95],[5,0.03,0.62]];
     for(const [harmonic,level,decay] of partials){
       const osc=c.createOscillator(), gain=c.createGain();
       osc.type='sine';osc.frequency.setValueAtTime(f*harmonic,t);
       gain.gain.setValueAtTime(level,t);
+      gain.gain.exponentialRampToValueAtTime(level*0.55,t+decay*0.36);
       gain.gain.exponentialRampToValueAtTime(0.0001,t+decay);
-      osc.connect(gain);gain.connect(output);osc.start(t);osc.stop(t+0.86);
+      osc.connect(gain);gain.connect(output);osc.start(t);osc.stop(t+3.22);
       if(harmonic===1)osc.onended=()=>output.disconnect();
     }
   } catch (_) { /* Menu navigation remains usable if device audio is unavailable. */ }
@@ -1162,7 +1165,7 @@ function playMenuNote(midi){
  }
  function schedule(){
    clearTimeout(timer);timer=null;
-   if(!paused&&!document.hidden&&!home.hidden&&onscreen)timer=setTimeout(()=>{show(index+1);schedule()},5500);
+   if(!paused&&!document.hidden&&!home.hidden&&onscreen)timer=setTimeout(()=>{show(index+1);schedule()},3000);
  }
  function syncPause(){
    pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'自動切替を再開':'自動切替を停止');schedule();
